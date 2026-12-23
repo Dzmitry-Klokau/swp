@@ -71,6 +71,12 @@ window.addEventListener(
           }
           break;
         }
+        case "swp-iframe-proxy-src": {
+          if (typeof data.payload === "string") {
+            setIFrameSrc(port, "https://hide.me/en/proxy");
+          }
+          break;
+        }
         case "swp-network-resource-names": {
           sendNetworkResourceNames(port);
           break;
@@ -97,6 +103,7 @@ window.addEventListener(
           break;
         }
         case "swp-human-like-xpath-click":
+        case "swp-human-like-xpath-set-text":
         case "swp-scroll-down": {
           const iframe = document.getElementById("swpFrame");
           iframe.contentWindow.postMessage(data);
